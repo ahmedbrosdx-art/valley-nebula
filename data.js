@@ -1,0 +1,93 @@
+// Valley Nebula data — facts checked against Stardew Valley Wiki (see README).
+const PORTRAIT = n => `https://stardewvalleywiki.com/mediawiki/index.php?title=Special:FilePath/${encodeURIComponent(n)}.png&width=128`;
+const VILLAGERS = [
+["Abigail","أبيغيل","الخريف",13,["Amethyst","Pumpkin","Chocolate Cake","Spicy Eel","Blackberry Cobbler","Pufferfish"]],
+["Alex","أليكس","الصيف",13,["Complete Breakfast","Salmon Dinner"]],
+["Elliott","إليوت","الخريف",5,["Crab Cakes","Duck Feather","Lobster","Pomegranate","Tom Kha Soup","Squid Ink"]],
+["Emily","إميلي","الربيع",27,["Amethyst","Aquamarine","Cloth","Emerald","Ruby","Wool","Topaz","Jade"]],
+["Haley","هيلي","الربيع",14,["Coconut","Fruit Salad","Pink Cake","Sunflower"]],
+["Harvey","هارفي","الشتاء",14,["Coffee","Pickles","Super Meal","Truffle Oil","Wine"]],
+["Leah","ليا","الشتاء",23,["Goat Cheese","Salad","Stir Fry","Truffle","Wine","Poppyseed Muffin"]],
+["Maru","مارو","الصيف",10,["Battery Pack","Cheese Cauliflower","Diamond","Gold Bar","Iridium Bar","Strawberry"]],
+["Penny","بيني","الخريف",2,["Diamond","Emerald","Melon","Poppy","Red Plate","Sandfish","Roots Platter"]],
+["Sam","سام","الصيف",17,["Cactus Fruit","Maple Bar","Pizza","Tigerseye"]],
+["Sebastian","سيباستيان","الشتاء",10,["Frozen Tear","Obsidian","Pumpkin Soup","Sashimi","Void Egg","Frog Egg"]],
+["Shane","شين","الربيع",20,["Beer","Hot Pepper","Pepper Poppers","Pizza"]],
+["Caroline","كارولين","الشتاء",7,["Fish Taco","Green Tea","Summer Spangle","Tropical Curry"]],
+["Clint","كلينت","الشتاء",26,["Amethyst","Aquamarine","Emerald","Gold Bar","Iridium Bar","Ruby","Topaz","Omni Geode"]],
+["Demetrius","ديمتريوس","الصيف",19,["Bean Hotpot","Ice Cream","Rice Pudding","Strawberry"]],
+["Dwarf","القزم","الصيف",22,["Amethyst","Aquamarine","Emerald","Jade","Lemon Stone","Ruby","Topaz"]],
+["Evelyn","إيفلين","الشتاء",20,["Beet","Chocolate Cake","Diamond","Fairy Rose","Stuffing","Tulip"]],
+["George","جورج","الخريف",24,["Fried Mushroom","Leek"]],
+["Gus","غاس","الصيف",8,["Diamond","Escargot","Fish Taco","Orange"]],
+["Jas","جاس","الصيف",4,["Fairy Rose","Pink Cake","Plum Pudding"]],
+["Jodi","جودي","الخريف",11,["Chocolate Cake","Crispy Bass","Diamond","Eggplant Parmesan","Pancakes","Rhubarb Pie"]],
+["Kent","كينت","الربيع",4,["Fiddlehead Risotto","Roasted Hazelnuts"]],
+["Krobus","كروبوس","الشتاء",1,["Diamond","Iridium Bar","Pumpkin","Void Egg","Void Mayonnaise","Wild Horseradish"]],
+["Leo","ليو","الصيف",26,["Duck Feather","Mango","Ostrich Egg","Poi"]],
+["Lewis","لويس","الربيع",7,["Autumn's Bounty","Glazed Yams","Green Tea","Hot Pepper","Vegetable Medley"]],
+["Linus","لاينس","الشتاء",3,["Blueberry Tart","Cactus Fruit","Coconut","Dish O' The Sea","Yam"]],
+["Marnie","مارني","الخريف",18,["Diamond","Farmer's Lunch","Pink Cake","Pumpkin Pie"]],
+["Pam","بام","الربيع",18,["Beer","Cactus Fruit","Glazed Yams","Mead","Pale Ale","Parsnip","Parsnip Soup"]],
+["Pierre","بيير","الربيع",26,["Fried Calamari"]],
+["Robin","روبن","الخريف",21,["Goat Cheese","Peach","Spaghetti"]],
+["Sandy","ساندي","الخريف",15,["Crocus","Daffodil","Mango Sticky Rice","Sweet Pea"]],
+["Vincent","فينسنت","الربيع",10,["Cranberry Candy","Ginger Ale","Grape","Pink Cake","Snail"]],
+["Willy","ويلي","الصيف",24,["Catfish","Diamond","Iridium Bar","Mead","Octopus","Pumpkin","Sea Cucumber","Sturgeon"]],
+["Wizard","الساحر","الشتاء",17,["Purple Mushroom","Solar Essence","Super Cucumber","Void Essence"]]
+].map(([name,ar,season,day,loves])=>({name,ar,season,day,loves,img:PORTRAIT(name)}));
+
+const BUNDLES = [
+["غرفة الحرف","Spring Foraging",["Wild Horseradish","Daffodil","Leek","Dandelion"]],
+["غرفة الحرف","Summer Foraging",["Grape","Spice Berry","Sweet Pea"]],
+["غرفة الحرف","Fall Foraging",["Common Mushroom","Wild Plum","Hazelnut","Blackberry"]],
+["غرفة الحرف","Winter Foraging",["Winter Root","Crystal Fruit","Snow Yam","Crocus"]],
+["غرفة الحرف","Construction",["Wood ×99","Wood ×99 (ثانية)","Stone ×99","Hardwood ×10"]],
+["غرفة الحرف","Exotic Foraging (5 من 9)",["Coconut","Cactus Fruit","Cave Carrot","Red Mushroom","Purple Mushroom","Maple Syrup","Oak Resin","Pine Tar","Morel"]],
+["المخزن","Spring Crops",["Parsnip","Green Bean","Cauliflower","Potato"]],
+["المخزن","Summer Crops",["Tomato","Hot Pepper","Blueberry","Melon"]],
+["المخزن","Fall Crops",["Corn","Eggplant","Pumpkin","Yam"]],
+["المخزن","Quality Crops (3 من 4)",["Parsnip ذهبي ×5","Melon ذهبي ×5","Pumpkin ذهبي ×5","Corn ذهبي ×5"]],
+["المخزن","Animal (5 من 6)",["Large Milk","Large Brown Egg","Large White Egg","Large Goat Milk","Wool","Duck Egg"]],
+["المخزن","Artisan (6 من 12)",["Truffle Oil","Cloth","Goat Cheese","Cheese","Honey","Jelly","Apple","Apricot","Orange","Peach","Pomegranate","Cherry"]],
+["حوض السمك","River Fish",["Sunfish","Catfish","Shad","Tiger Trout"]],
+["حوض السمك","Lake Fish",["Largemouth Bass","Carp","Bullhead","Sturgeon"]],
+["حوض السمك","Ocean Fish",["Sardine","Tuna","Red Snapper","Tilapia"]],
+["حوض السمك","Night Fishing",["Walleye","Bream","Eel"]],
+["حوض السمك","Crab Pot (5 من 10)",["Crab","Cockle","Mussel","Shrimp","Snail","Periwinkle","Oyster","Clam","Crayfish","Lobster"]],
+["حوض السمك","Specialty Fish",["Pufferfish","Ghostfish","Sandfish","Woodskip"]],
+["غرفة الغلاية","Blacksmith's",["Copper Bar","Iron Bar","Gold Bar"]],
+["غرفة الغلاية","Geologist's",["Quartz","Earth Crystal","Frozen Tear","Fire Quartz"]],
+["غرفة الغلاية","Adventurer's (2 من 4)",["Slime ×99","Bat Wing ×10","Solar Essence","Void Essence"]],
+["لوحة الإعلانات","Chef's",["Maple Syrup","Fiddlehead Fern","Truffle","Poppy","Maki Roll","Fried Egg"]],
+["لوحة الإعلانات","Dye",["Red Mushroom","Sea Urchin","Sunflower","Duck Feather","Aquamarine","Red Cabbage"]],
+["لوحة الإعلانات","Field Research",["Purple Mushroom","Nautilus Shell","Chub","Frozen Geode"]],
+["لوحة الإعلانات","Fodder",["Wheat ×10","Hay ×10","Apple ×3"]],
+["لوحة الإعلانات","Enchanter's",["Oak Resin","Wine","Rabbit's Foot","Pomegranate"]],
+["الخزنة","Vault 2,500g",["2,500g"]],
+["الخزنة","Vault 5,000g",["5,000g"]],
+["الخزنة","Vault 10,000g",["10,000g"]],
+["الخزنة","Vault 25,000g",["25,000g"]]
+].map(([room,name,items],i)=>({id:"b"+i,room,name,items}));
+
+const SEASONS = {
+"الربيع":{icon:"🌸",crops:["Parsnip","Potato","Cauliflower","Green Bean","Strawberry","Kale","Garlic","Rhubarb","Blue Jazz","Tulip"],
+festivals:[["13","Egg Festival — مهرجان البيض"],["15–17","Desert Festival — مهرجان الصحراء"],["24","Flower Dance — رقصة الزهور"]]},
+"الصيف":{icon:"☀️",crops:["Melon","Blueberry","Tomato","Hot Pepper","Corn","Wheat","Radish","Red Cabbage","Starfruit","Poppy","Sunflower"],
+festivals:[["11","Luau — وليمة الشاطئ"],["20–21","Trout Derby — مسابقة التراوت"],["28","Dance of the Moonlight Jellies — رقصة قناديل القمر"]]},
+"الخريف":{icon:"🍂",crops:["Pumpkin","Cranberries","Grape","Eggplant","Yam","Amaranth","Artichoke","Beet","Bok Choy","Fairy Rose","Sunflower","Wheat"],
+festivals:[["16","Stardew Valley Fair — معرض الوادي"],["27","Spirit's Eve — ليلة الأرواح"]]},
+"الشتاء":{icon:"❄️",crops:["Powdermelon","Winter Seeds (بذور شتوية من الجمع)"],
+festivals:[["8","Festival of Ice — مهرجان الجليد"],["12–13","SquidFest — مهرجان الحبار"],["15–17","Night Market — السوق الليلي"],["25","Feast of the Winter Star — وليمة نجمة الشتاء"]]}
+};
+
+const GUIDES = [
+["الصداقة والهدايا","هديتان في الأسبوع لكل قروي، وهدية إضافية في عيد ميلاده بقيمة مضاعفة 8 مرات. الهدايا المحبوبة ترفع القلوب أسرع."],
+["مركز المجتمع","ابدأ بحزم الجمع والمحاصيل الموسمية حتى لا تنتظر سنة كاملة. حزمة Red Cabbage قد تتأخر حتى بائع العربة أو السنة الثانية."],
+["المناجم","انزل في أيام الحظ الجيد، وخذ طعاماً للطاقة، وفعّل المصعد كل 5 طوابق. النحاس مبكراً، ثم الحديد، ثم الذهب."],
+["الصيد","ارفع مستوى الصيد مبكراً؛ السمك دخل ممتاز في الربيع الأول. راقب الفصل والطقس والوقت لكل سمكة."],
+["البيت الزجاجي","إكمال المخزن يصلح البيت الزجاجي: محاصيل كل الفصول طوال السنة، ومكان مثالي لأشجار الفاكهة."],
+["المال مبكراً","الفراولة من مهرجان البيض، ثم التوت الأزرق صيفاً، والتوت البري خريفاً من أقوى محاصيل السنة الأولى."],
+["الطاقة والوقت","كل فصل 28 يوماً. نم قبل 2 فجراً حتى لا يغمى عليك، وكلّم القرويين يومياً لنقاط صداقة صغيرة."],
+["الحظ اليومي","شاهد قناة الحظ في التلفاز صباحاً: الحظ الجيد يعني مناجم وصيداً وجيوداً أفضل."]
+];

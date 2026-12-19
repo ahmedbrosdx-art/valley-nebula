@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Valley Nebula — رفيقك في وادي النجوم</title>
+<meta name="description" content="متتبع عربي لستارديو فالي: القرويون، المجموعات، الفصول، والمعلومات.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<header>
+  <div class="logo">✦</div>
+  <div><h1>Valley Nebula</h1><p>رفيقك لرحلتك في وادي النجوم</p></div>
+</header>
+<div class="search"><span>🔍</span><input id="q" type="search" placeholder="ابحث عن قروي، محصول، معدن..." aria-label="بحث"></div>
+
+<main>
+<section id="home" class="page active">
+  <h2 class="welcome">أهلاً بك في الوادي</h2>
+  <p class="sub">تابع تقدّمك في المزرعة والعلاقات والمجموعات</p>
+  <div class="grid">
+    <button class="card" data-go="villagers"><div class="emoji">🧑‍🤝‍🧑❤️</div><h3>Villagers</h3><b>القرويون</b><p>تعرّف على القرويين وعلاقاتك بهم</p><div class="bar"><i id="bar-v"></i></div><small id="stat-v"></small></button>
+    <button class="card" data-go="collections"><div class="emoji">🧰🍎</div><h3>Collections</h3><b>المجموعات</b><p>حزم مركز المجتمع وعناصرها</p><div class="bar"><i id="bar-c"></i></div><small id="stat-c"></small></button>
+    <button class="card" data-go="seasons"><div class="emoji">🌸☀️🍂❄️</div><h3>الفصول</h3><b>Seasons</b><p>جدول المحاصيل والفعاليات حسب الموسم</p><small>كل فصل 28 يوماً</small></button>
+    <button class="card" data-go="info"><div class="emoji">📖✨</div><h3>معلومات</h3><b>Info Guide</b><p>أدلة ونصائح للمزرعة والمناجم والمجتمع</p><small>أدلة • نصائح</small></button>
+  </div>
+  <div class="farm"><b>مزرعتك هذا الموسم</b><p id="farm-tip">ابدأ بعلاقة واحدة وحزمة واحدة، وتقدّم حبة حبة 💜</p></div>
+</section>
+
+<section id="villagers" class="page"><h2>Villagers — القرويون</h2><p class="sub" id="v-count"></p><div id="v-list" class="list"></div></section>
+<section id="collections" class="page"><h2>Collections — المجموعات</h2><p class="sub" id="c-count"></p><div id="c-list"></div></section>
+<section id="seasons" class="page"><h2>الفصول — Seasons</h2><div class="tabs" id="season-tabs"></div><div id="season-body"></div></section>
+<section id="info" class="page"><h2>معلومات — Info Guide</h2><div id="info-list" class="list"></div>
+<p class="credit">بيانات اللعبة وصور الشخصيات الأصلية من <a href="https://stardewvalleywiki.com" target="_blank" rel="noopener">Stardew Valley Wiki</a>. مشروع معجبين غير رسمي.</p></section>
+</main>
+
+<nav>
+  <button data-go="home" class="active">🏠<span>الرئيسية</span></button>
+  <button data-go="villagers">🧑‍🤝‍🧑<span>Villagers</span></button>
+  <button data-go="collections">🧰<span>Collections</span></button>
+  <button data-go="seasons">📅<span>الفصول</span></button>
+  <button data-go="info">ℹ️<span>معلومات</span></button>
+</nav>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
